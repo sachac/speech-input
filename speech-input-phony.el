@@ -27,13 +27,14 @@
 ;;; Code:
 
 (require 'phony-parser)
+(require 'phony-experimental)
 
 ;;;###autoload
 (defun speech-input-phony-process (text)
   "Evaluate TEXT.
 Pass TEXT through if not parsed.
 Add this to `whisper-insert-text-at-point'."
-	(if (eq (phony-evaluate text 'not-parsed) 'not-parsed)
+	(if (and text (eq (phony-evaluate text 'not-parsed) 'not-parsed))
 			text
 		;; parsed and executed, so don't continue
 		""))

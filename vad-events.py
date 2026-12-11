@@ -14,6 +14,9 @@ model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
 (get_speech_timestamps, save_audio, read_audio, VADIterator, collect_chunks) = utils
 vad_iterator = VADIterator(model, threshold=0.5, min_silence_duration_ms=SILENCE_DURATION)
 
+if len(sys.argv) > 1:
+    SILENCE_DURATION = int(sys.argv[1])
+
 stream_start_time = None
 
 def format_iso_with_offset(offset_seconds):

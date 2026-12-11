@@ -54,8 +54,8 @@ If `speech-input-transcribe-url' is a function, call it with the filename and ca
 								 "Content-type: multipart/form-data")
 					 (delq nil
 								 (list (concat "model=" speech-input-transcribe-model)
-											 (concat "file=@" filename)
-											 "response_format=json"
+											 (concat "file=@" (expand-file-name filename))
+											 "response_format=verbose_json"
 											 (if speech-input-transcribe-prompt
 													 (concat "prompt=" speech-input-transcribe-prompt)
 												 nil)))

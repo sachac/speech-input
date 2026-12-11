@@ -36,7 +36,7 @@
 (defun speech-input-remove-filler-words (text)
   "Remove ums and uhs."
   (and text (replace-regexp-in-string
-						 (format "^%s[\\.,?!]? " (regexp-opt speech-input-filler-words))
+						 (format "\\<%s[\\.,?!]? " (regexp-opt speech-input-filler-words))
 						 "" text)))
 
 (defvar speech-input-recording-process nil)
@@ -275,14 +275,16 @@ the JSON object."
         (make-process
          :name "speech-input-transcribe"
          :command command
+				 :buffer (get-buffer-create "*speech-input*")
          :coding 'utf-8
          :sentinel (lambda (process event)
                      (funcall
                       callback
                       (with-current-buffer (process-buffer process)
                         (goto-char (point-min))
-                        (json-parse-buffer :object-type 'alist
-                                           :array-type 'list)))))
+                        (prog1 (json-parse-buffer :object-type 'alist
+																									:array-type 'list)
+													(erase-buffer))))))
       (with-temp-buffer
         (apply #'call-process
                (car command)

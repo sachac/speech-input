@@ -27,9 +27,10 @@
 
 ;;; Code:
 
+(require 'whisper)
 (defvar speech-input-nerd-dictation-process nil "Process to listen to and recognize text.")
-(defvar speech-input-nerd-dictation-begin-command '("/home/sacha/vendor/nerd-dictation/nerd-dictation" "begin" "--output=STDOUT") "Command to run.")
-(defvar speech-input-nerd-dictation-end-command '("/home/sacha/vendor/nerd-dictation/nerd-dictation" "end") "Command to end.")
+(defvar speech-input-nerd-dictation-begin-command '("nerd-dictation" "begin" "--output=STDOUT") "Command to run.")
+(defvar speech-input-nerd-dictation-end-command '("nerd-dictation" "end") "Command to end.")
 
 ;;;###autoload
 (defun speech-input-nerd-dictation-run ()

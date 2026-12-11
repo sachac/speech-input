@@ -29,7 +29,7 @@
 (defvar speech-input-vad-events-command
   `(,(expand-file-name ".venv/bin/python" speech-input-vad-events-dir)
     ,(expand-file-name "vad-events.py" speech-input-vad-events-dir)))
-
+(defvar speech-input-vad-silence-duration 200)
 (defvar speech-input-vad-on-end-functions nil)
 (defvar speech-input-vad-on-start-functions nil)
 (defvar speech-input-vad-debug nil "Non-nil means display a message on start and end.")
@@ -65,7 +65,8 @@
       (setq speech-input-vad-events-process
             (make-process
              :name "vad-events"
-             :command speech-input-vad-events-command
+             :command (append speech-input-vad-events-command
+															(list (number-to-string speech-input-vad-silence-duration)))
              :buffer (get-buffer-create "*vad-events*")
              :stderr (get-buffer-create "*vad-events-err*")
              :filter #'speech-input-vad-events-filter)))))
